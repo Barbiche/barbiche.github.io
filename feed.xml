@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="3.10.0">Jekyll</generator><link href="/feed.xml" rel="self" type="application/atom+xml" /><link href="/" rel="alternate" type="text/html" /><updated>2026-12-30T09:18:26+00:00</updated><id>/feed.xml</id><title type="html">Thomas Guégan | Software Engineer and more</title><subtitle>Barbiche&apos;s personal website.</subtitle><entry><title type="html">Zebees</title><link href="/games/2023/05/23/zebees.html" rel="alternate" type="text/html" title="Zebees" /><published>2023-05-23T00:00:00+00:00</published><updated>2023-05-23T00:00:00+00:00</updated><id>/games/2023/05/23/zebees</id><content type="html" xml:base="/games/2023/05/23/zebees.html"><![CDATA[<p><strong>itch.io</strong>: <a href="https://drestin.itch.io/zebees">https://drestin.itch.io/zebees</a><br />
+<strong>Ludum Dare</strong>: <a href="https://ldjam.com/events/ludum-dare/53/zebees">https://ldjam.com/events/ludum-dare/53/zebees</a></p>
+
+<p><img src="/assets/img/zebees_gameplay_2.png" alt="zebees gameplay 2" /></p>
+
+<p>Zebees is a game made for Ludum Dare 53 where you control a swarm of bee flying from flowers to hive to spread pollen and life around various environments.
+This is really the type of concept where we focused a lot on one system only: move the swarm around and make it as fun as possible. Quite proud of it!</p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[A beeautiful exploration game for Ludum Dare 53.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/zebees_logo.png" /><media:content medium="image" url="/assets/img/zebees_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">BarbChess - Building a chess engine</title><link href="/games/2022/12/30/barbchess.html" rel="alternate" type="text/html" title="BarbChess - Building a chess engine" /><published>2022-12-30T00:00:00+00:00</published><updated>2022-12-30T00:00:00+00:00</updated><id>/games/2022/12/30/barbchess</id><content type="html" xml:base="/games/2022/12/30/barbchess.html"><![CDATA[<blockquote>
+  <p>Try to beat the AI <a href="https://barbiche.itch.io/barbchess">here</a>!</p>
+</blockquote>
+
+<p>I’ve been playing chess recently, although I’m not very good at it. Platforms like <a href="https://lichess.org/">lichess</a> or <a href="https://www.chess.com/home">chess.com</a> really managed to turn one of the oldest game ever made into a modern competitive online game, with matchmaking, ranking, tools, learning contents, and also AI for training, if the player does not want to face human players directly. <strong>Chess.com</strong> in this regards is very interesting, as the user can face many AI that have specific traits in their play style.</p>
+
+<p>These incredible platforms, plus the amazing Sebastian Lague’s video on chess programming that has stayed in my mind for many months, motivated me to create <strong>my own chess engine</strong>, and on top of this, <strong>a custom AI</strong> that I would be able to tweak around many play styles.</p>
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/U4ogK0MIzqk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+<p>It took me some time to realize that creating a chess engine stable enough to generate correctly all legal moves while being performant to calculate these 3 or 4 turns in advance, is already quite challenging, so I will leave the AI part for another time.</p>
+
+<h1 id="structure">Structure</h1>
+
+<h2 id="barbchessengine">BarbChessEngine</h2>
+<p>The whole code is divided in two repositories. One is the <strong>engine</strong>, named <em>BarbChessEngine</em>: it contains the board representation and the overall analysis on it. It has 3 main capabilities:</p>
+
+<ul>
+  <li>Create a board from a <a href="https://fr.wikipedia.org/wiki/Notation_Forsyth-Edwards">FEN</a>.</li>
+</ul>
+
+<blockquote>
+  <p>FEN stands for <em>Forsyth-Edwards Notation</em>, and is a standard notation for describing a particular board position of a chess game. It contains not only all the piece positions, but also which color is expected to play, which castles are available, and also if an <em>en passant</em> move is currently available or not.</p>
+</blockquote>
+
+<p><img src="/assets/img/barbchess/fen_to_board.png" alt="fen_to_board" /></p>
+
+<ul>
+  <li>Give all the legal moves playable for a board. Moves are exposed in the form of <strong>FlaggedMove</strong>, which is a structure that exposes not only the movement being done (start and end coordinate), but also additional information like if the move is a castle or not, if it is eating something, etc.</li>
+</ul>
+
+<p><img src="/assets/img/barbchess/generate_moves.png" alt="generate_moves" /></p>
+
+<ul>
+  <li>Execute a move, changing the board accordingly. This move should obviously be chosen among the previously generated <strong>FlaggedMove</strong>.</li>
+</ul>
+
+<p><img src="/assets/img/barbchess/execute_move.png" alt="generate_moves" /></p>
+
+<p>This project has been made in C#, and the source can be found <a href="https://gitlab.com/Barbiche/barbchessengine">here</a>.</p>
+
+<h2 id="barbchess">BarbChess</h2>
+
+<p><em>BarbChess</em> is a Unity application that leverages <em>BarbChessEngine</em> by providing a render of the board. It also contains the implementation of different kind of players, which concretely are entities expected to choose a move to play in order to continue the game. Currently it handles:</p>
+
+<ul>
+  <li>A human player, which chooses moves by actually moving pieces on the board.</li>
+  <li>A random AI, which simply chooses a random move among the legal ones.</li>
+  <li><em>BarbAI</em>, the custom AI, which is suppose to be at least smarter than the random one.</li>
+</ul>
+
+<p><em>BarbChess</em> source code can be found <a href="https://gitlab.com/Barbiche/barbchess">here</a>. It is also available on <a href="https://barbiche.itch.io/barbchess">itch.io</a>, as a game where the player faces the AI.</p>
+
+<h1 id="board-representation">Board representation</h1>
+
+<p>A good board representation is fundamental for a chess engine. For this aspect, I felt very in touch with the way Sebastian Lague’s did it in his chess programming video.</p>
+
+<p>A chess piece is represented by a single integer, and its binary representation contains the piece type in the weakest 3 digits, and the piece color with the strongest ones. If we want to represent no piece, then its a zero.</p>
+
+<p><img src="/assets/img/barbchess/piece_representation.png" alt="generate_moves" /></p>
+
+<p>Then, the board itself is nothing more than a 64 integer array. Each square can then be represented from two ways: a classic chess coordinate with a <strong>file</strong> and a <strong>rank</strong> is convenient from a user point of view, but mostly we can use the <strong>index in the array</strong> to ease calculation. Thus, we can also create an <strong>array of offsets</strong> which represents which number one should add in order to move to a specific direction.</p>
+
+<p><img src="/assets/img/barbchess/board_with_numbers.png" alt="board_with_numbers" /></p>
+
+<p>At this stage, we have enough elements to easily fill this board from a FEN, by writing a simple translator, and assigning each piece to its corresponding square.</p>
+
+<h1 id="making-moves">Making moves</h1>
+
+<p>The next piece of work is to be able to apply moves to the board. This is not really a complicated task: a chess move is really nothing more than moving a piece from a start position to an end position, removing from the board a piece which may already be here.</p>
+
+<p>There are some things to consider though:</p>
+<ul>
+  <li>After each move, some information must be computed from the new board and the move that has been done.
+    <ul>
+      <li>Castles possibilities should be reconsidered after a move implying a rook, or a king.</li>
+      <li>Pawns that moved 2 squares should be recognized, because they defined a <em>en-passant</em> square which can be used for the next move.</li>
+    </ul>
+  </li>
+  <li>Using these information, executing <em>castles</em> and <em>en-passant</em> require obviously more work than regular moves.</li>
+</ul>
+
+<p>Besides the possibility of <strong>making</strong> a move, it will be very important later on to be able to <strong>unmake</strong> a move. This combination <strong>make/unmake</strong> must be perfectly stable, as it is a critical path for an AI board evaluation.</p>
+
+<blockquote>
+  <p>I first wanted to store a board state before each move, so that on unmake, I’ll be able to simply retrieve the old board state, instead of doubling the logic which could easily lead to mistakes. Clearly it is much faster to simply apply some small changes in the board array rather than copying and storing board states among the game. On the other hand, my implementation of the board is stateful: if <strong>an AI wish to explore the board after making a move</strong>, <strong>the caller is expected to unmake it</strong>.</p>
+</blockquote>
+
+<h1 id="generate-legal-moves">Generate legal moves</h1>
+
+<p>The idea is simple: considering a board, give <strong>all moves that the player expected to play</strong> (the player who has the <strong><em>trait</em></strong>) <strong>can legally do.</strong> Because in chess, we have the moves that can be done computed from the specific rules of each pieces (those are called <strong><em>pseudo-legals</em></strong>), but in a modern chess engine, moves that lead to a king being eaten on the next turn are <strong>illegal</strong>, and thus not playable. <strong>Legal moves</strong> are then all moves a player can do without exposing his king to an immediate loss, and if no legal moves are available, then it’s a <strong><em>mat</em></strong> (or a <em>pat</em> but let’s not consider it for now).</p>
+
+<h2 id="pseudo-legal-moves">Pseudo-legal moves</h2>
+
+<p>Generating pseudo-legal moves is pretty straightforward, you just need to apply the chess rules for each piece in the board. I won’t go into much details here, but I wanted to highlight two cases that are amazingly handheld in Sebastian Lague’s video (again, what a great work):</p>
+
+<h3 id="straight-lines">Straight lines</h3>
+<p>Taking our <strong>offset array</strong> back, to generate moves on <strong>straight lines</strong> (which are important for the bishops, the rooks, and the queen which combine the two), we can simply start from the piece position, take the offsets we want, apply it to our start position, and loop until we find another piece.</p>
+
+<p><img src="/assets/img/barbchess/offset_array.png" alt="offset_array" /></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>piece_position = input
+start_direction = 0 // 0 for rook or queen, 4 for bishop
+end _direction = 0 // 4 for rook, 7 for bishop or queen
+
+from i = start_direction to end_direction do
+    create_move_to(board[piece_position + offsets[i]])
+</code></pre></div></div>
+
+<p>You can consider computing in advance for all squares in the board how many squares exist for every direction. This way you don’t have to manage board limits anymore.</p>
+
+<h3 id="precomputed-knight-moves">Precomputed knight moves</h3>
+
+<p>Knights are really easy and convenient: regardless the state of the board, a knight on a specific square always have the exact same set of pseudo-legal moves. That mean we can compute these moves in advance for all squares in the board! Easy work :)</p>
+
+<h2 id="legal-moves-by-exploration">Legal moves by exploration</h2>
+
+<p>A very simple and straightforward way of isolating legal moves from pseudo-legals is simply to <strong>play the move</strong>. If the opponent has a pseudo-legal move that ends on the opposite king square, then you know the move you just did is not legal.</p>
+
+<blockquote>
+  <p>From this board, trait to black:</p>
+
+  <p><img src="/assets\img\barbchess\pseudo_2.png" alt="pseudo_0" /></p>
+
+  <p>Kd8, Kd7, Ke7, Kf8, Kf7 are the pseudo-legal moves. To compute legal moves, we play each of these moves, computing all opposite pseudo legal moves afterwards. We then realize that Kd8 leads to Rxd8, and Kd7 to Rxd7, so we remove Kd8 and Kd7 from the legal options.</p>
+</blockquote>
+
+<p>This method has two great strengths: it is super <strong>easy to implement</strong>, and it is <strong>very robust</strong>, as long as your pseudo-legal move generation is correct. Every weird cases that can exist on a chess board are handheld with a very simple algorithm.</p>
+
+<p>The major drawback is obviously the fact that it is <strong>very inefficient</strong>, as you need to generate all pseudo-legal moves for every possibilities. To cover our example board, this method requires 5 additional generations. With a more complex board it can easily reach 40.
+However is it really an issue? If you go for a chess game with two human players, this solution is working well enough, so I think it is worthy to be mentioned. It will indeed be unusable with AI players that depends on the best performances possible for the move generation.</p>
+
+<h2 id="legal-moves-by-analysis">Legal moves by analysis</h2>
+
+<p>The logic behind <em>BarbChessEngine</em> legal move generation is represented with the following sequence:</p>
+
+<p><img src="/assets\img\barbchess\sequence.png" alt="sequence" /></p>
+
+<p>The first thing we want to do is to identify all squares attacked by opponent pieces. These are all the squares where, in any case, the king should be or should move to.</p>
+
+<p><img src="/assets/img/barbchess/attack_map.png" alt="attack_map" /></p>
+
+<p>Computing the previous attacking map, we are able to determine what are the <strong>threats</strong> for the king, the pieces attacking him directly. If at least one threat exists, then we are in a <strong>check</strong> situation.</p>
+
+<p>There are two type of threats: <strong>direct threats</strong> are pawns, knights and the king, and are easy to solve, because the next move won’t change their respective capacities to threat the king. Pawns for example will always attack the same squares, whatever the movement done by its opponent.</p>
+
+<p><img src="/assets/img/barbchess/attack_map_1.png" alt="attack_map_1" /></p>
+
+<p><strong>Line threats</strong>, so the rooks, bishops and the queen, are another story, as a chosen move can change the squares attacked by these threats. Pseudo-legal moves of a <em>pinned</em> piece can expose the king to threats that yet didn’t put the king in check.</p>
+
+<p><img src="/assets/img/barbchess/attack_map_2.png" alt="attack_map_2" /></p>
+
+<p>Line threats have to be considered, even if they don’t directly have the king in target. I won’t go through the process on how to recognize if a piece is a line threat or not, but what we need to know for every line threats is:</p>
+<ul>
+  <li>The position of the threat</li>
+  <li>If the threat is directly attacking the king or not</li>
+  <li>A set of squares that are where the player could place a piece in order to <strong>block</strong> the threat. Or on the contrary, where the player should not move a piece out of.</li>
+</ul>
+
+<blockquote>
+  <p>In our previous example:
+h5 is a line threat.
+h5 is not attacking the king directly.
+Options to block the threat are b5, b5, d5, e5, f5, g5.</p>
+</blockquote>
+
+<h3 id="generate-friendly-pseudo-legal-moves">Generate friendly pseudo-legal moves</h3>
+
+<p>This is the exact same step as we’ve done already, so I’ll pass on this one.</p>
+
+<h3 id="prune-illegal-moves">Prune illegal moves</h3>
+
+<p>Removing illegal moves from the pseudo-legals is the last step. It is easily done by using these rules:</p>
+
+<ul>
+  <li>Remove all <strong>king moves that ends in an attacked square</strong>.</li>
+  <li>Remove all <strong>moves that start from the blocking squares of a line threat which do not end on blocking squares of the same line threat (or the line threat itself)</strong>. In short, a pinned piece can move only on the attacking line of the piece which pinned it, or eat it.</li>
+  <li>If the king is in <strong>check</strong>, then there is at least one attacker. Then a move is legal if:
+    <ul>
+      <li>it <strong>finishes on the threat</strong>.</li>
+      <li>it <strong>finishes on a blocking option</strong> if the attacker is a line threat (except if it’s the king).</li>
+      <li>the king is <strong>moving out of attacking squares</strong>.</li>
+    </ul>
+  </li>
+  <li>Finally, if the king is in <strong>check</strong>, but there is more than one attacker, then <strong>the only viable moves are king moves leaving attacking squares</strong>.</li>
+</ul>
+
+<p>Plus: <strong>Castles are not available if the king is in check!</strong></p>
+
+<blockquote>
+  <p>The <em>en-passant</em> rule troubles a bit these conditions: for example you can eat a piece that was blocking the line of a line threat without blocking it, which is pretty unique. So a bit of additional work is needed on this subject.</p>
+</blockquote>
+
+<p>And this is it, we have our legal moves!</p>
+
+<h1 id="testing">Testing</h1>
+
+<p>To assess the robustness of the legal move generation, the <a href="https://www.chessprogramming.org/Perft">Chess Programming Wiki</a> proposes a performance test (Perft) which count all legal moves walking in the generation tree, and comparing it to predetermined values.</p>
+
+<p>For example, starting from the initial board, white has <strong>20 legal moves</strong> (8 pawns that move 1 or 2 squares forward and 4 knight moves). If we make one of these moves, we can count how many moves black has, which is <strong>20 as well</strong>. Doing this for every white moves, <strong>the sum of possibilities from the initial board, after a exploration depth of 2, is 400.</strong> Obviously you can go way deeper:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Depth</th>
+      <th>Nodes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>400</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>8,902</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>197,281</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>4,865,609</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>119,060,324</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These precomputed results also exist for different positions, and are very valuable to debug the move generation.</p>
+
+<p>For now, <em>BarbChessEngine</em> don’t go that far in depth for every tests, which means there is still room for improvement. There are still some very special cases that are very hard to see and catch, and I believe this engine is already capable enough to go to the next step, and develop an AI.</p>
+
+<h1 id="barbai"><em>BarbAI</em></h1>
+
+<p>As I said earlier, programming the engine was already a task, so for now, I’ve settled with a simple AI: I’m pretty sure though that it could be challenging enough for beginners!</p>
+
+<p><em>BarbAI</em> is a <strong>MiniMax implementation with Alpha-Beta pruning</strong>. In short, it explores all possible moves, gives them a evaluation based on a evaluation function, and takes the move that minimizes the losses for the AI (supposing that the player will always take the better play). The two important points are:</p>
+
+<ul>
+  <li>
+    <p>The evaluation function that rates a board. This first version is very simple, it counts the number of pieces for each player (each type of piece having its own value - a queen is 9x better than a pawn) and returns the difference. This means this version has no understanding of positioning in the board, the only thing that matters in the end are capture moves.</p>
+  </li>
+  <li>
+    <p>The depth of the <em>MiniMax</em> algorithm is crucial as well. It needs to be able to compute many moves in advance, otherwise it is very easy to beat. The ability to go deeper in a reasonable amount of time is directly linked to the operation that will be called the most in the move exploration: the legal move generation - that’s why it is that important to have it quick!</p>
+  </li>
+</ul>
+
+<h1 id="conclusion">Conclusion</h1>
+
+<p>Programming a chess engine revealed itself to be harder than I thought, but it was a very interesting challenge. There will be a part 2 focusing on a smart AI, way harder to beat than this first version, but I’ll have to leave it to the future. I hope you found it interesting though!</p>
+
+<h1 id="references">References</h1>
+
+<ul>
+  <li><a href="https://youtu.be/U4ogK0MIzqk">Sebastian Lague’s Chess Programming video</a>, clearly the major reference.</li>
+  <li><a href="https://www.chessprogramming.org/Main_Page">Chess Programming Wiki</a> that contains a tremendous amount of useful info.</li>
+  <li><a href="https://en.wikipedia.org/wiki/Minimax">Wikipedia on MiniMax</a></li>
+</ul>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[Exploring chess programming through developing a chess engine.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/barbchess_logo.png" /><media:content medium="image" url="/assets/img/barbchess_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Natural building workshop at Alt Shift festival.</title><link href="/low-tech%20and%20degrowth/2022/10/03/degrowth_workshop.html" rel="alternate" type="text/html" title="Natural building workshop at Alt Shift festival." /><published>2022-10-03T00:00:00+00:00</published><updated>2022-10-03T00:00:00+00:00</updated><id>/low-tech%20and%20degrowth/2022/10/03/degrowth_workshop</id><content type="html" xml:base="/low-tech%20and%20degrowth/2022/10/03/degrowth_workshop.html"><![CDATA[<p>In the summer of 2022 occurred the first edition of the <a href="https://www.altshiftfestival.org/">Alt Shift degrowth festival</a>, in the north of Austria. I was invited alongside some eco-builder friends to facilitate a <strong>natural building workshop</strong> as one of the main activities of the event.</p>
+
+<h2 id="introducing-to-natural-building">Introducing to natural building</h2>
+
+<p><strong>Degrowth</strong> is a subject that is often tackle on a political or economic scale. A concept which has been theorized in academia, and that sometimes troubles to be concretized in practical fields. This is an observation that I’ve assembled during some of my experiences, and which fitted pretty well the festival audience: mostly young academics which have a very good knowledge of the theoretical aspects of degrowth, but who didn’t had the occasion to work on practical applications on the field.</p>
+
+<p>This was our main objective for this workshop: make people understand <strong><em>how degrowth can be applied for architecture and construction</em></strong>, and how concretely natural building can be both <strong>an answer to some issues of the industry</strong>, and also <strong>a tool for people to reappropriate this field.</strong></p>
+
+<h2 id="the-preparation">The preparation</h2>
+
+<p>For the workshop, we had 3 sessions of 3-4 hours. That’s enough for the participants to collectively build something that would stay in the place. This is a very good experience to live, but in a degrowth perspective, it was important and relevant to us that we build something useful for the land and for the owner of the place. It wouldn’t make any sense to use resources and time to create something useless - this is a key application of degrowth in all industries.</p>
+
+<p>So, with the team of facilitators, we arrived 1 week earlier to discuss with the land owner, find a good project and prepare the foundations. We decided to improve a small wooden yurt with back walls, adapting this area into a cosier gathering space.</p>
+
+<p><img src="/assets/img/degrowth_1.jpg" alt="The foundations" /></p>
+
+<p>With the limited time available in the workshop, we actually prepared a lot beforehand. The area is very rainy, so we had to protect the future walls with solid “shoes”: we dug a trench to drain water away from the walls, and built drystone foundations to prevent water from infiltrating from the ground. We had access to a lot of large flat stones, so we made the structure extra-large so that it would also serve as a bench.</p>
+
+<p>Now, we thought we had the time to build three walls with the participants, and to make the workshop more interesting for everyone, we decided to use three different earth-building techniques: <strong>rammed earth</strong>, <strong>cordwood</strong> and <strong>wattle and daub</strong>. With this variety, participants can be divided into small teams that could experience the whole construction process for these three techniques, from the mix to the building.</p>
+
+<p><img src="/assets/img/degrowth_2.jpg" alt="The plans" /></p>
+
+<p>A central idea in degrowth building is <strong>to use local materials before anything else</strong>, so we didn’t reached to these specific walls fortuitously. As I said, we had a bunch of flat stones for the foundations, but what about the walls themselves?</p>
+
+<ul>
+  <li>
+    <p><strong>Cordwood</strong> is a mix of <strong>cob</strong> and <strong>short logs</strong>. As we were in a forest environment it was particularly adapted: lot of wood available, recycling materials that were gonna be removed, and it also reduce by a lot the amount of earth that we would have extracted if we were to build this wall with plain cob. Considering the global humidity of the area, it would have been almost impossible to build a wall like this in 3 days without it falling on itself because of its wetness.</p>
+  </li>
+  <li>
+    <p><strong>Wattle and daub</strong> is one of the easiest, used, and most accessible way of building with earth, but it requires a wattle structure. However, a intense storm occurred right before we arrived, and destroyed a willow in a neighbored house. So, we took advantage of it: we helped on removing the dead tree, chopping it, and we used it to create the wattle, effectively helping the villagers and preparing the wall.</p>
+  </li>
+  <li>
+    <p>We used <strong>rammed earth</strong> for our third wall mostly because it was a technique that we wanted to experience ourselves. It requires a formwork though, so we created one during our preparation time, designed to be easy to unmount between each layer, and reusable to build another wall.</p>
+  </li>
+</ul>
+
+<p><img src="/assets/img/degrowth_3.jpg" alt="The mold" /></p>
+
+<h2 id="the-workshop">The workshop</h2>
+
+<p>The workshop was divided in two parts: one related to <strong>degrowth in architecture</strong>, that I will not really talk about here because I wasn’t really involved into the making of this presentation (it was the work of <strong>César Tomé Pizarro</strong>). The second part related to natural building was composed of a theory lecture regarding materials, techniques and the various advantages of building with earth (heat inertia, low cost, local materials, …), and the practical part where the participants would finally get their hands in the dirt.</p>
+
+<p><img src="/assets/img/degrowth_4.jpg" alt="mix making" /></p>
+
+<p>The activity went pretty well, and we managed to build our three walls! We had to shorten the height though, because of our time limit, but we managed to find an artistic way to handle this constraint.</p>
+
+<p><img src="/assets/img/degrowth_5.jpg" alt="mix making" />
+<img src="/assets/img/degrowth_6.jpg" alt="mix making" /></p>
+
+<h2 id="conclusion">Conclusion</h2>
+
+<p>The workshop was really nice for the participants: from all the activities in the festival, this was the most practical and an experience out of the habits. People were thrilled by how empowering and accessible natural construction is, and for a field as impactful and critical, this is a very important realization.</p>
+
+<p>For myself, I’ve learned a lot during this time. The techniques we used were novelty for the most part, and I really could understand more on how do these methods work and on their characteristics. Moreover, this made me realize how natural construction can be a key vector of information to sensitize people to degrowth.</p>]]></content><author><name></name></author><category term="low-tech and degrowth" /><summary type="html"><![CDATA[How we facilitated a construction workshop in a degrowth festival in Austria.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/degrowth-alt-shift-head.png" /><media:content medium="image" url="/assets/img/degrowth-alt-shift-head.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Checkpoints - An evening in Nicosia</title><link href="/games/2021/04/09/checkpoints_nicosie.html" rel="alternate" type="text/html" title="Checkpoints - An evening in Nicosia" /><published>2021-04-09T00:00:00+00:00</published><updated>2021-04-09T00:00:00+00:00</updated><id>/games/2021/04/09/checkpoints_nicosie</id><content type="html" xml:base="/games/2021/04/09/checkpoints_nicosie.html"><![CDATA[<p><strong>Scientific Game Jam special prize: Borderless Game award</strong></p>
+
+<p><em>You are a French tourist just arriving in the historical center of Nicosia, capital of Cyprus, trying to grab a drink with friends. As simple as this quest may seem, you’ll quickly learn the realities of the citizens, living in a divided city.</em></p>
+
+<p><strong>itch.io</strong>: <a href="https://barbiche.itch.io/checkpoints-nicosie">https://barbiche.itch.io/checkpoints-nicosie</a></p>
+
+<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/jv8C-IFc5UU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+
+<h2 id="the-scientific-game-jam">The Scientific Game Jam</h2>
+
+<p>This event is quite unique: it’s a game jam gathering researchers and developers to create science-themed video games. Teams are formed around a researcher thesis or subject, and the challenge is to build a game that can introduce this thematic, or that can illustrate it.</p>
+
+<p>This jam occurred during a festival named La Science Entre En Jeu (<em>Science enters the game</em>), organized by the French association <a href="https://lyongamedev.pro/">Lyon Game Dev</a>. Alongside the game jam was set some conferences on how video games can be a tremendous support for science and education.</p>
+
+<h2 id="checkpoints">Checkpoints</h2>
+
+<p>With <a href="https://matote.itch.io/">Charlotte</a>, <a href="https://drestin.itch.io/">Drestin</a>, <a href="https://roilbauk.itch.io/">Roilbauk</a> and<a href="https://lehomar2vinci.itch.io/">Nathan</a>, we worked on a subject brought by <a href="https://itch.io/profile/arthurpolluce">Pierre Le Mouel</a>, who wrote a thesis in Political Geography and Geopolitics about the external borders of the European Union in areas of conflict, comparing the inter-Irish border following Brexit to the Green Line of Cyprus: we focused our game on this particular area.</p>
+
+<p>The Green Line of Cyprus, also known as the United Nations Buffer Zone in Cyprus, is a demilitarized zone which was established in 1964 and extended in 1974 following the the Turkish invasion of the island. This invasion divided the area in two parts:</p>
+<ul>
+  <li>the Republic of Cyprus in the South, which has legally the sovereignty on all the territory.</li>
+  <li>the Turkish Republic of Northern Cyprus, controlling <em>de facto</em> the northern part of the country.</li>
+</ul>
+
+<p>Moreover, the Green Line can notably be encountered in Nicosia, the capital of Cyprus, actively dividing the city in two parts. The fact that the the Republic of Cyprus is part of the European Union and the Schengen Area, but not Turkey, creates a lot of troubles for Northern Nicosians who want to cross the border to the southern part of the city.</p>
+
+<p>Through <em>Checkpoints - an evening in Nicosia</em>, we tried to express these issues in a narrative game, where you explore freely a simple representation of the capital, going through the border and discussing with citizens. What seems to be a very simple task - gathering friends to have a drink - can indeed be way more painful due to this particular context.</p>
+
+<p>On this project, I’ve been working exclusively on the dev part of the game, which was made using <strong>Godot Engine</strong>.</p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[A game to discover the geopolitical situation of Nicosia, Cyprus.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/checkpoints_logo.png" /><media:content medium="image" url="/assets/img/checkpoints_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Soloband</title><link href="/games/2021/02/21/soloband.html" rel="alternate" type="text/html" title="Soloband" /><published>2021-02-21T00:00:00+00:00</published><updated>2021-02-21T00:00:00+00:00</updated><id>/games/2021/02/21/soloband</id><content type="html" xml:base="/games/2021/02/21/soloband.html"><![CDATA[<p><strong>Brackeys GameJam results: 4th Overall, 2nd Audio</strong></p>
+
+<p><em><strong>Let’s groove!</strong> You’re in the middle of a concert with your band, while an army of robots is ready to take you down. Recruit <strong>new band members</strong>, defend yourself using <strong>the power of music</strong>, andcreate <strong>the best concert of all time!</strong></em></p>
+
+<p><strong>itch.io</strong>: <a href="https://barbiche.itch.io/soloband">https://barbiche.itch.io/soloband</a><br />
+<strong>Brackeys GameJam Submission</strong>: <a href="https://itch.io/jam/brackeys-5/rate/928415">https://itch.io/jam/brackeys-5/rate/928415</a></p>
+
+<p><img src="/assets/img/soloband_gameplay.png" alt="soloband_gameplay" /></p>
+
+<p><em>Soloband</em> is an entry for the <a href="https://itch.io/jam/brackeys-5">Brackeys Gamejam</a>, which theme was <strong>Stronger Together</strong>. We’ve made this game with mates <a href="https://drestin.itch.io/">@Drestin</a> and <a href="https://roilbauk.itch.io/">@Roilbauk</a>.</p>
+
+<p>Music was really a drive for us on this game, as we absolutely wanted to work with an adaptive soundtrack. Therefore in <em>Soloband</em>, the music is played with either a guitar, either synth as lead instrument, depending of the one you’ve chosen at the beginning. Moreover, each band member you recruit in the game adds up its instrument to the global soundtrack, gradually revealing the complete form of the game’s music… which gets more and more intense as well as you get closer to the final boss!</p>
+
+<p>All this intense music work was done by <strong>Erwann Martin</strong>. We also received help from <strong>Gwendoline Mathais</strong>, who worked on the game’s artwork, and <strong>Pierre Terakopiantz</strong>, who created and animated the final boss. It was incredibly generous for them to help us, so thanks again, folks!</p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[Rythmic roguelike for Brackey's game jam 5.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/soloband_logo.png" /><media:content medium="image" url="/assets/img/soloband_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Giant Sushi Party</title><link href="/games/2020/10/06/giant_sushi_party.html" rel="alternate" type="text/html" title="Giant Sushi Party" /><published>2020-10-06T00:00:00+00:00</published><updated>2020-10-06T00:00:00+00:00</updated><id>/games/2020/10/06/giant_sushi_party</id><content type="html" xml:base="/games/2020/10/06/giant_sushi_party.html"><![CDATA[<p><em>What is better than regular sushis? GIANT sushis!</em></p>
+
+<p><em>As the new sushi master in town, you have one job: satisfy your customers with the most delicious ingredient mix. They might have some precise tastes!</em></p>
+
+<p><strong>itch.io</strong>: <a href="https://zoglu.itch.io/giant-sushi-party">https://zoglu.itch.io/giant-sushi-party</a><br />
+<strong>Ludum Dare</strong>: <a href="https://ldjam.com/events/ludum-dare/47/giant-sushi-party">https://ldjam.com/events/ludum-dare/47/giant-sushi-party</a></p>
+
+<p><img src="/assets/img/giant_sushi_party_gameplay_1.png" alt="giant_gameplay" /></p>
+
+<p>In GIANT Sushi party, your goal is to earn money by creating the perfect sushi for your customers. Stack up your ingredients, click on the plate and let the travelator do his office! But take care that you don’t run out of space, or your delicious plates might be… stuck in the loop!</p>
+
+<p>This game was a special one for me as my main contribution for it was the music, and not the dev (singly taken by <a href="http://zoglu.net/">zoglu</a>). The overall game is in the end one of the finest and most complete jam entry I’ve ever made, with a very clear game loop, a lot of attention to the level design, and great polishing on graphics, audio and music. Unfortunately, it didn’t really score in the results.</p>
+
+<p>You can also find this game on the <a href="https://www.coolmathgames.com/fr/0-giant-sushi-party">coolmathgames platform!</a></p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[A reflexion game for Ludum Dare 47.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/giant_sushi_party_logo.png" /><media:content medium="image" url="/assets/img/giant_sushi_party_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">A lost fire</title><link href="/games/2020/04/21/a-lost-fire.html" rel="alternate" type="text/html" title="A lost fire" /><published>2020-04-21T00:00:00+00:00</published><updated>2020-04-21T00:00:00+00:00</updated><id>/games/2020/04/21/a-lost-fire</id><content type="html" xml:base="/games/2020/04/21/a-lost-fire.html"><![CDATA[<p><em>This is the story of a lonely capsule. He/She is on a desert island, lost in the middle of nowhere. Maybe you can help him/her survive. At least one day, against event the strongest forces in the sky.</em></p>
+
+<p><strong>itch.io</strong>: <a href="https://barbiche.itch.io/a-lost-fire-patched">https://barbiche.itch.io/a-lost-fire-patched</a><br />
+<strong>Ludum Dare</strong>: <a href="https://ldjam.com/events/ludum-dare/46/a-lost-fire">https://ldjam.com/events/ludum-dare/46/a-lost-fire</a></p>
+
+<p><img src="/assets/img/a_lost_fire_gameplay.png" alt="../assets/img/a_lost_fire_gameplay.png" /></p>
+
+<p>This is my first compo game, which means the first game where every pieces of content are handmade by me. On release, the game was unfortunately to buggy to provide the expected experience, and I didn’t reached the polishing level I wanted to have for this type of game. Although, it was a really pleasant relief, and I keep some affect to this game, and notably the music, inspired by Breath of the Wild’s OST, which got me a good score of <strong>43rd in Audio.</strong></p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[First compo game, a contemplative / survival experience for Ludum Dare 46.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/a_lost_fire_logo.png" /><media:content medium="image" url="/assets/img/a_lost_fire_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">Notorious Bum</title><link href="/games/2019/10/08/notorious_bum.html" rel="alternate" type="text/html" title="Notorious Bum" /><published>2019-10-08T00:00:00+00:00</published><updated>2019-10-08T00:00:00+00:00</updated><id>/games/2019/10/08/notorious_bum</id><content type="html" xml:base="/games/2019/10/08/notorious_bum.html"><![CDATA[<p><em>After a crazy socialite party night, George wakes up in the street… entirely naked! With no memories of how he found himself into this situation, there is only one thing he can do: reach a taxi as fast as possible so that he can go back home discreetly.</em></p>
+
+<p><em>No one needs to know about this awkward event…</em></p>
+
+<p><strong>itch.io</strong>: <a href="https://drestin.itch.io/notorious-bum-patched">https://drestin.itch.io/notorious-bum-patched</a><br />
+<strong>Ludum Dare</strong>: <a href="https://ldjam.com/events/ludum-dare/45/notorious-bum">https://ldjam.com/events/ludum-dare/45/notorious-bum</a></p>
+
+<p><img src="/assets/img/notorious_bum_gameplay.png" alt="notorious_bum_gameplay" /></p>
+
+<p>Notorious Bum is a stealth game in which you play as famous George, who must reach the taxi to go home while being completely naked. But the city is crowded with people: don’t get pictured, or your notoriety could fall down irredeemably!</p>
+
+<p>We really pushed the knobs on the humor to the maximum with this game, implementing a fake Twitter screen with random naked pictures just to increase the overall funny atmosphere. Ultimately it was not indeed the finest game made, but we won a <strong>3rd place in the Humor category!</strong></p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[Humouristic infiltration game for Ludum Dare 45.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/notorious_bum_logo.png" /><media:content medium="image" url="/assets/img/notorious_bum_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry><entry><title type="html">BETRAYDED</title><link href="/games/2019/04/30/betrayded.html" rel="alternate" type="text/html" title="BETRAYDED" /><published>2019-04-30T00:00:00+00:00</published><updated>2019-04-30T00:00:00+00:00</updated><id>/games/2019/04/30/betrayded</id><content type="html" xml:base="/games/2019/04/30/betrayded.html"><![CDATA[<p><em>During the cold war era, two enemy factions trade their prisoners: spies who were captured… Hands and legs tied down, prisoners must find their way through the exchange area, having their movement ability limited. They must read their ally faction, going as fast as they can… Indeed, the factions might not be as honest as you think…</em></p>
+
+<p><strong>itch.io</strong>: <a href="https://roilbauk.itch.io/betrayded">https://roilbauk.itch.io/betrayded</a><br />
+<strong>Ludum Dare</strong>: <a href="https://ldjam.com/events/ludum-dare/44/betrayded/">https://ldjam.com/events/ludum-dare/44/betrayded/</a></p>
+
+<p><img src="/assets/img/betrayded_gameplay_1.png" alt="betrayded gameplay 1" /></p>
+
+<p>BETRAYDED is a jam entry for the Ludum Dare #44, with our wonderful team of 6 people, and the first jam entry I’ve completed as a programmer. The game is a two-player platformer and duel game. Each player controls a prisoner who has been captured by the opposite faction, and aim to return home safely. We really tried to emphasize the polishing and game quality, even implemented an introduction cinematic! End of the day, we received pretty good results, ranking <strong>22nd overall</strong> and <strong>12th for the fun category</strong>.</p>]]></content><author><name></name></author><category term="games" /><summary type="html"><![CDATA[Original fighting game for Ludum Dare 44.]]></summary><media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="/assets/img/betrayded_logo.png" /><media:content medium="image" url="/assets/img/betrayded_logo.png" xmlns:media="http://search.yahoo.com/mrss/" /></entry></feed>
